@@ -1,0 +1,16 @@
+//TODO balanceSlice create don't forget action and reducer
+// name : 'balance'
+
+import {createSlice} from "@reduxjs/toolkit";
+
+const balanceSlice = createSlice({
+    name: 'balance',
+    initialState :0,
+    reducers: {
+        deposit: (state, action) => state + action.payload,
+        withdraw: (state, action) => state - action.payload,
+    }
+})
+
+export const {deposit, withdraw} = balanceSlice.actions
+export default balanceSlice.reducer
